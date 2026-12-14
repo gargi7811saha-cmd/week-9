@@ -1,0 +1,92 @@
+STUDENT MANAGEMENT SYSTEM__
+def get_grade(percentage):
+    if percentage >= 90:
+        return "A+"
+    elif percentage >= 80:
+        return "A"
+    elif percentage >= 70:
+        return "B"
+    elif percentage >= 60:
+        return "C"
+    elif percentage >= 50:
+        return "D"
+    else:
+        return "F"
+
+def main():
+    students_name = input("Enter student name: ")
+    roll_number = input("Enter roll number: ")
+
+
+    total_marks = float(input("Enter obtained marks: "))
+    total_subjects = int(input("Enter number of subjects: "))
+
+
+    percentage = (total_marks / (total_subjects * 100)) * 100
+    grade = get_grade(percentage)
+
+    print("\n--- Student Details ---")
+    print(f"Student Name: {students_name}")
+    print(f"Roll Number: {roll_number}")
+    print(f"Total Marks: {total_marks}")
+    print(f"Percentage: {percentage:.2f}%")
+    print(f"Grade: {grade}")
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+contacts = {}
+call_records = []
+
+def add_contact():
+    name = input("Enter contact name: ")
+    phone = input("Enter phone number: ")
+    email = input("Enter email address: ")
+    contacts[name] = {"Phone": phone, "Email": email}
+    print(f"{name} has been added to your contacts.")
+
+    def view_contacts():
+      if not contacts:
+        print("Your contact list is empty.")
+        return
+        print("\n--- Your Contacts ---")
+    for name, details in contacts.items():
+        print(f"Name: {name}")
+        print(f"Phone: {details['Phone']}")
+        print(f"Email: {details['Email']}")
+
+        def search_contact():
+            search_term = input("Enter a name or phone number to search : ")
+            found_contacts = []
+            for name, details in contacts.items():
+                if search_term in name or search_term in details["Phone"]:
+                    found_contacts.append((name, details))
+            if not found_contacts:
+                print("No contacts found.")
+        def update_contact():
+          name = input("Enter the name of the contact you want to update: ")
+          if name in contacts:
+            print("\n--- Current Contact Details ---")
+            print(f"Name: {name}")
+            print(f"Phone: {contacts[name]['Phone']}")
+            print(f"Email: {contacts[name]['Email']}")
+            contacts[name]["Phone"] = input("Enter new phone number: ")
+            contacts[name]["Email"] = input("Enter new email address: ")
+            print(f"{name}'s contact has been updated.")
+            def delete_contact():
+            name = input("Enter the name of the contact you want to delete: ")
+            if name in contacts:
+              del contacts[name]
+              print(f"{name}'s contact has been deleted.")
